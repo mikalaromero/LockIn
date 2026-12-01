@@ -24,7 +24,7 @@ Born out of my own study struggles, Lock In is a productivity website inspired b
 - JavaScript
 
 
-## 💭 Future Improvements
+## Future Improvements
 
 - Add session tracking
 - Include additional themes

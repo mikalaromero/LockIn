@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lock In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   CSS VARIABLES — LIGHT (default)
+   ═══════════════════════════════════════════ */
+:root {
+  --bg:             #f5f0e8;
+  --bg-card:        #faf7f2;
+  --bg-card-hover:  #f0ece3;
+  --border:         #e0d8c8;
+  --text:           #3b2f20;
+  --text-muted:     #7a6b58;
+  --text-strike:    #b5a898;
+  --accent:         #b5a088;
+  --accent-hover:   #a08e74;
+  --accent-ring:    rgba(181, 160, 136, .35);
+  --ring-track:     #e8e0d0;
+  --ring-fill:      var(--accent);
+  --shadow:         rgba(60, 48, 30, .06);
+  --focus-outline:  var(--accent);
+  --danger:         #9e4a4a;
+  --danger-hover:   #843b3b;
+  --checkbox-bg:    #fff;
+  --checkbox-border:#c8bda8;
+  --toggle-bg:      transparent;
+}
+
+/* ═══════════════════════════════════════════
+   CSS VARIABLES — DARK
+   ═══════════════════════════════════════════ */
+[data-theme="dark"] {
+  --bg:             #1c1814;
+  --bg-card:        #262019;
+  --bg-card-hover:  #302820;
+  --border:         #3e352a;
+  --text:           #e8dfd2;
+  --text-muted:     #a09282;
+  --text-strike:    #6e6050;
+  --accent:         #c4ad8f;
+  --accent-hover:   #d4bfa0;
+  --accent-ring:    rgba(196, 173, 143, .30);
+  --ring-track:     #3a3228;
+  --ring-fill:      var(--accent);
+  --shadow:         rgba(0, 0, 0, .25);
+  --focus-outline:  var(--accent);
+  --danger:         #c06060;
+  --danger-hover:   #d47070;
+  --checkbox-bg:    #2a2318;
+  --checkbox-border:#5a4e3e;
+  --toggle-bg:      transparent;
+}
+
+/* ═══════════════════════════════════════════
+   PALETTE — YELLOW (light)
+   ═══════════════════════════════════════════ */
+[data-palette="yellow"] {
+  --bg:             #f8f5e4;
+  --bg-card:        #fdfcf0;
+  --bg-card-hover:  #f3f0de;
+  --border:         #e6dfc0;
+  --text:           #3e3818;
+  --text-muted:     #827a52;
+  --text-strike:    #b8b08a;
+  --accent:         #bfa85e;
+  --accent-hover:   #ad9850;
+  --accent-ring:    rgba(191, 168, 94, .35);
+  --ring-track:     #ebe4c8;
+  --shadow:         rgba(60, 50, 20, .06);
+  --danger:         #9e6848;
+  --danger-hover:   #884e30;
+  --checkbox-bg:    #fff;
+  --checkbox-border:#cec4a0;
+}
+[data-palette="yellow"][data-theme="dark"] {
+  --bg:             #1a1810;
+  --bg-card:        #24220e;
+  --bg-card-hover:  #302d1a;
+  --border:         #3e3a22;
+  --text:           #ece5c8;
+  --text-muted:     #a89e72;
+  --text-strike:    #6e6538;
+  --accent:         #ccb468;
+  --accent-hover:   #dcc478;
+  --accent-ring:    rgba(204, 180, 104, .30);
+  --ring-track:     #38341c;
+  --shadow:         rgba(0, 0, 0, .25);
+  --danger:         #c08050;
+  --danger-hover:   #d09060;
+  --checkbox-bg:    #282410;
+  --checkbox-border:#584e30;
+}
+
+/* ═══════════════════════════════════════════
+   PALETTE — LILAC (light)
+   ═══════════════════════════════════════════ */
+[data-palette="lilac"] {
+  --bg:             #f0ecf5;
+  --bg-card:        #f7f4fc;
+  --bg-card-hover:  #ece8f3;
+  --border:         #d6d0e2;
+  --text:           #302840;
+  --text-muted:     #6e6082;
+  --text-strike:    #a99cb5;
+  --accent:         #9c88b2;
+  --accent-hover:   #8a76a2;
+  --accent-ring:    rgba(156, 136, 178, .35);
+  --ring-track:     #e0d8ec;
+  --shadow:         rgba(40, 30, 60, .06);
+  --danger:         #9e4a6a;
+  --danger-hover:   #843b58;
+  --checkbox-bg:    #fff;
+  --checkbox-border:#c0b4d0;
+}
+[data-palette="lilac"][data-theme="dark"] {
+  --bg:             #18151e;
+  --bg-card:        #201c28;
+  --bg-card-hover:  #2a2534;
+  --border:         #38304a;
+  --text:           #ddd6e8;
+  --text-muted:     #9888aa;
+  --text-strike:    #605070;
+  --accent:         #ae9ac5;
+  --accent-hover:   #bea8d5;
+  --accent-ring:    rgba(174, 154, 197, .30);
+  --ring-track:     #302840;
+  --shadow:         rgba(0, 0, 0, .25);
+  --danger:         #c06080;
+  --danger-hover:   #d07090;
+  --checkbox-bg:    #241e30;
+  --checkbox-border:#504068;
+}
+
+/* ═══════════════════════════════════════════
+   PALETTE — SAGE (light)
+   ═══════════════════════════════════════════ */
+[data-palette="sage"] {
+  --bg:             #edf2eb;
+  --bg-card:        #f4f8f3;
+  --bg-card-hover:  #e7ede5;
+  --border:         #cfd8cc;
+  --text:           #263028;
+  --text-muted:     #5c6e55;
+  --text-strike:    #98a890;
+  --accent:         #829e78;
+  --accent-hover:   #708e66;
+  --accent-ring:    rgba(130, 158, 120, .35);
+  --ring-track:     #d8e2d4;
+  --shadow:         rgba(30, 48, 28, .06);
+  --danger:         #9e5a4a;
+  --danger-hover:   #844a3b;
+  --checkbox-bg:    #fff;
+  --checkbox-border:#b0c0a8;
+}
+[data-palette="sage"][data-theme="dark"] {
+  --bg:             #141816;
+  --bg-card:        #1c221c;
+  --bg-card-hover:  #252c24;
+  --border:         #303830;
+  --text:           #d6e0d4;
+  --text-muted:     #8e9e88;
+  --text-strike:    #506048;
+  --accent:         #96ae88;
+  --accent-hover:   #a4bc96;
+  --accent-ring:    rgba(150, 174, 136, .30);
+  --ring-track:     #283228;
+  --shadow:         rgba(0, 0, 0, .25);
+  --danger:         #c06050;
+  --danger-hover:   #d07060;
+  --checkbox-bg:    #1e261e;
+  --checkbox-border:#405840;
+}
+
+/* ═══════════════════════════════════════════
+   PALETTE — SLATE (light)
+   ═══════════════════════════════════════════ */
+[data-palette="slate"] {
+  --bg:             #eceef2;
+  --bg-card:        #f3f5f8;
+  --bg-card-hover:  #e5e8ee;
+  --border:         #cfd4dc;
+  --text:           #282c35;
+  --text-muted:     #5c6370;
+  --text-strike:    #98a0ac;
+  --accent:         #7c8898;
+  --accent-hover:   #6c7888;
+  --accent-ring:    rgba(124, 136, 152, .35);
+  --ring-track:     #d8dce4;
+  --shadow:         rgba(30, 35, 48, .06);
+  --danger:         #9e4a4a;
+  --danger-hover:   #843b3b;
+  --checkbox-bg:    #fff;
+  --checkbox-border:#b0b8c4;
+}
+[data-palette="slate"][data-theme="dark"] {
+  --bg:             #141618;
+  --bg-card:        #1c1e24;
+  --bg-card-hover:  #262830;
+  --border:         #30343e;
+  --text:           #d6dae2;
+  --text-muted:     #8890a0;
+  --text-strike:    #505868;
+  --accent:         #8c98aa;
+  --accent-hover:   #9ca8ba;
+  --accent-ring:    rgba(140, 152, 170, .30);
+  --ring-track:     #282c36;
+  --shadow:         rgba(0, 0, 0, .25);
+  --danger:         #c06060;
+  --danger-hover:   #d47070;
+  --checkbox-bg:    #1e2028;
+  --checkbox-border:#404858;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Spectral', 'Georgia', serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  transition: background .3s ease, color .3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   FOCUS STATES
+   ═══════════════════════════════════════════ */
+:focus-visible {
+  outline: 2.5px solid var(--focus-outline);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+   ═══════════════════════════════════════════ */
+.app {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+/* ═══════════════════════════════════════════
+   HEADER
+   ═══════════════════════════════════════════ */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  letter-spacing: .02em;
+  color: var(--text);
+}
+
+.theme-toggle {
+  background: var(--toggle-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  transition: border-color .2s, color .2s;
+}
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.theme-toggle svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* Header controls group */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.palette-picker {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+.swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform .15s, border-color .2s, box-shadow .2s;
+  padding: 0;
+  outline-offset: 2px;
+}
+.swatch:hover {
+  transform: scale(1.15);
+}
+.swatch.active {
+  border-color: var(--text);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--text-muted);
+}
+.swatch[data-palette="brown"]  { background: #b5a088; }
+.swatch[data-palette="yellow"] { background: #ccb87a; }
+.swatch[data-palette="lilac"]  { background: #a890c0; }
+.swatch[data-palette="sage"]   { background: #88a880; }
+.swatch[data-palette="slate"]  { background: #8892a4; }
+
+/* ═══════════════════════════════════════════
+   SECTION CARDS
+   ═══════════════════════════════════════════ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.75rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 4px var(--shadow);
+  transition: background .3s ease, border-color .3s ease;
+}
+
+.card-title {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: .03em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+/* ═══════════════════════════════════════════
+   MODE TABS (Focus / Break)
+   ═══════════════════════════════════════════ */
+.mode-tabs {
+  display: flex;
+  gap: .5rem;
+  margin-bottom: 1.5rem;
+}
+.mode-tab {
+  flex: 1;
+  padding: .55rem 0;
+  font-family: 'Spectral', serif;
+  font-size: .95rem;
+  font-weight: 500;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all .2s;
+}
+.mode-tab:hover { border-color: var(--accent); color: var(--accent); }
+.mode-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ═══════════════════════════════════════════
+   TIMER RING
+   ═══════════════════════════════════════════ */
+.timer-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+.timer-ring-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+.timer-ring-container svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.ring-track {
+  fill: none;
+  stroke: var(--ring-track);
+  stroke-width: 5;
+}
+.ring-fill {
+  fill: none;
+  stroke: var(--ring-fill);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset .4s ease;
+}
+.timer-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  font-size: 3.4rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--text);
+}
+
+/* ═══════════════════════════════════════════
+   TIMER BUTTONS
+   ═══════════════════════════════════════════ */
+.timer-controls {
+  display: flex;
+  gap: .6rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.btn {
+  font-family: 'Spectral', serif;
+  font-size: .92rem;
+  font-weight: 500;
+  padding: .55rem 1.5rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: all .18s;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #fff;
+}
+.btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* ═══════════════════════════════════════════
+   ADJUST TIMER SECTION
+   ═══════════════════════════════════════════ */
+.adjust-toggle {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  background: none;
+  border: none;
+  font-family: 'Spectral', serif;
+  font-size: .88rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin: .75rem auto 0;
+  padding: .25rem .5rem;
+  border-radius: 6px;
+  transition: color .2s;
+}
+.adjust-toggle:hover { color: var(--accent); }
+.adjust-toggle .chevron {
+  display: inline-block;
+  font-size: .7rem;
+  transition: transform .25s;
+}
+.adjust-toggle[aria-expanded="true"] .chevron {
+  transform: rotate(90deg);
+}
+.adjust-panel {
+  display: none;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: .75rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--border);
+}
+.adjust-panel.open { display: flex; }
+.adjust-field label {
+  display: block;
+  font-size: .82rem;
+  color: var(--text-muted);
+  margin-bottom: .3rem;
+  text-align: center;
+}
+.adjust-field input {
+  width: 72px;
+  padding: .35rem .5rem;
+  font-family: 'Spectral', serif;
+  font-size: .95rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  text-align: center;
+  transition: border-color .2s;
+}
+.adjust-field input:focus { border-color: var(--accent); }
+
+/* ═══════════════════════════════════════════
+   QUOTE
+   ═══════════════════════════════════════════ */
+.quote-container {
+  text-align: center;
+  min-height: 3.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: .75rem;
+}
+.quote-text {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  opacity: 1;
+  transition: opacity .6s ease;
+}
+.quote-text.fading { opacity: 0; }
+
+/* ═══════════════════════════════════════════
+   TO-DO: INPUT ROW
+   ═══════════════════════════════════════════ */
+.todo-input-row {
+  display: flex;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+.todo-input {
+  flex: 1;
+  padding: .55rem .75rem;
+  font-family: 'Spectral', serif;
+  font-size: .95rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  transition: border-color .2s;
+}
+.todo-input::placeholder { color: var(--text-strike); }
+.todo-input:focus { border-color: var(--accent); }
+
+/* ═══════════════════════════════════════════
+   TO-DO: LIST
+   ═══════════════════════════════════════════ */
+.todo-list {
+  list-style: none;
+  margin-bottom: .75rem;
+}
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .6rem .25rem;
+  border-bottom: 1px solid var(--border);
+  transition: background .15s;
+}
+.todo-item:last-child { border-bottom: none; }
+.todo-item:hover { background: var(--bg-card-hover); border-radius: 6px; }
+
+/* Custom round checkbox */
+.todo-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border: 2px solid var(--checkbox-border);
+  border-radius: 50%;
+  background: var(--checkbox-bg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s;
+}
+.todo-checkbox:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.todo-checkbox:checked::after {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translateY(-1px);
+}
+.todo-text {
+  flex: 1;
+  font-size: .95rem;
+  color: var(--text);
+  word-break: break-word;
+  transition: color .2s;
+}
+.todo-text.done {
+  text-decoration: line-through;
+  color: var(--text-strike);
+}
+.todo-delete {
+  background: none;
+  border: none;
+  color: var(--text-strike);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: .15rem .35rem;
+  border-radius: 4px;
+  transition: color .15s, background .15s;
+}
+.todo-delete:hover {
+  color: var(--danger);
+  background: rgba(158, 74, 74, .08);
+}
+
+/* Counter & empty state */
+.todo-counter {
+  font-size: .85rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: .25rem 0;
+}
+.todo-empty {
+  text-align: center;
+  padding: 1.75rem 0;
+  color: var(--text-strike);
+  font-style: italic;
+  font-size: .95rem;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .app { padding: 1rem .75rem 2rem; }
+  .timer-ring-container { width: 190px; height: 190px; }
+  .timer-display { font-size: 2.8rem; }
+  .card { padding: 1.25rem 1rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ─── HEADER ─── -->
+  <header>
+    <div class="logo">Lock In</div>
+    <div class="header-controls">
+      <div class="palette-picker" role="radiogroup" aria-label="Color theme">
+        <button class="swatch active" data-palette="brown" type="button" aria-label="Brown theme" title="Brown"></button>
+        <button class="swatch" data-palette="yellow" type="button" aria-label="Yellow theme" title="Yellow"></button>
+        <button class="swatch" data-palette="lilac" type="button" aria-label="Lilac theme" title="Lilac"></button>
+        <button class="swatch" data-palette="sage" type="button" aria-label="Sage theme" title="Sage"></button>
+        <button class="swatch" data-palette="slate" type="button" aria-label="Slate theme" title="Slate"></button>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+      <!-- Sun icon (shown in dark mode) -->
+      <svg class="icon-sun" viewBox="0 0 24 24" style="display:none">
+        <path d="M12 3V1m0 22v-2m9-9h2M1 12h2m15.07-6.07 1.42-1.42M4.51 19.49l1.42-1.42M19.49 19.49l-1.42-1.42M5.93 5.93 4.51 4.51M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <!-- Moon icon (shown in light mode) -->
+      <svg class="icon-moon" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+    </div>
+  </header>
+
+  <!-- ─── TIMER CARD ─── -->
+  <section class="card" aria-label="Pomodoro Timer">
+    <div class="card-title">Pomodoro Timer</div>
+
+    <!-- Mode Tabs -->
+    <div class="mode-tabs" role="tablist">
+      <button class="mode-tab active" role="tab" aria-selected="true" data-mode="focus" id="tabFocus">Focus</button>
+      <button class="mode-tab" role="tab" aria-selected="false" data-mode="break" id="tabBreak">Break</button>
+    </div>
+
+    <!-- Ring + Time -->
+    <div class="timer-wrapper">
+      <div class="timer-ring-container">
+        <svg viewBox="0 0 220 220">
+          <circle class="ring-track" cx="110" cy="110" r="100"/>
+          <circle class="ring-fill" id="ringFill" cx="110" cy="110" r="100"
+                  stroke-dasharray="628.318" stroke-dashoffset="628.318"/>
+        </svg>
+        <div class="timer-display" id="timerDisplay" aria-live="polite">25:00</div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="timer-controls">
+      <button class="btn btn-primary" id="btnStart">Start</button>
+      <button class="btn" id="btnPause" disabled>Pause</button>
+      <button class="btn" id="btnReset">Reset</button>
+    </div>
+
+    <!-- Adjust Timer Lengths -->
+    <button class="adjust-toggle" id="adjustToggle" aria-expanded="false" aria-controls="adjustPanel">
+      <span class="chevron">▶</span> Adjust timer lengths
+    </button>
+    <div class="adjust-panel" id="adjustPanel" role="region">
+      <div class="adjust-field">
+        <label for="focusLen">Focus (min)</label>
+        <input type="number" id="focusLen" value="25" min="1" max="120">
+      </div>
+      <div class="adjust-field">
+        <label for="breakLen">Break (min)</label>
+        <input type="number" id="breakLen" value="5" min="1" max="60">
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <div class="quote-container">
+      <p class="quote-text" id="quoteText"></p>
+    </div>
+  </section>
+
+  <!-- ─── TO-DO CARD ─── -->
+  <section class="card" aria-label="To-do list">
+    <div class="card-title">Tasks</div>
+
+    <div class="todo-input-row">
+      <input class="todo-input" id="todoInput" type="text" placeholder="What will you study?" aria-label="New task">
+      <button class="btn btn-primary" id="btnAddTask">Add task</button>
+    </div>
+
+    <ul class="todo-list" id="todoList"></ul>
+    <div class="todo-counter" id="todoCounter"></div>
+  </section>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   THEME TOGGLE + PALETTE PICKER
+   ═══════════════════════════════════════════════════ */
+(function initTheme() {
+  const root     = document.documentElement;
+  const btn      = document.getElementById('themeToggle');
+  const sun      = btn.querySelector('.icon-sun');
+  const moon     = btn.querySelector('.icon-moon');
+  const swatches = document.querySelectorAll('.swatch');
+
+  // ── Light / Dark ──
+  function applyMode(mode) {
+    root.setAttribute('data-theme', mode);
+    sun.style.display  = mode === 'dark' ? 'block' : 'none';
+    moon.style.display = mode === 'dark' ? 'none'  : 'block';
+  }
+
+  let savedMode = null;
+  try { savedMode = localStorage.getItem('lockin-theme'); } catch {}
+  const preferredMode = savedMode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  applyMode(preferredMode);
+
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyMode(next);
+    try { localStorage.setItem('lockin-theme', next); } catch {}
+  });
+
+  // ── Palette ──
+  function applyPalette(name) {
+    root.setAttribute('data-palette', name);
+    swatches.forEach(s => s.classList.toggle('active', s.dataset.palette === name));
+  }
+
+  let savedPalette = null;
+  try { savedPalette = localStorage.getItem('lockin-palette'); } catch {}
+  applyPalette(savedPalette || 'brown');
+
+  swatches.forEach(s => {
+    s.addEventListener('click', () => {
+      const p = s.dataset.palette;
+      applyPalette(p);
+      try { localStorage.setItem('lockin-palette', p); } catch {}
+    });
+  });
+})();
+
+/* ═══════════════════════════════════════════════════
+   POMODORO TIMER
+   ═══════════════════════════════════════════════════ */
+const Timer = (() => {
+  const CIRCUMFERENCE = 2 * Math.PI * 100; // 628.318…
+
+  // DOM refs
+  const display   = document.getElementById('timerDisplay');
+  const ringFill  = document.getElementById('ringFill');
+  const btnStart  = document.getElementById('btnStart');
+  const btnPause  = document.getElementById('btnPause');
+  const btnReset  = document.getElementById('btnReset');
+  const tabFocus  = document.getElementById('tabFocus');
+  const tabBreak  = document.getElementById('tabBreak');
+  const focusLen  = document.getElementById('focusLen');
+  const breakLen  = document.getElementById('breakLen');
+  const adjustToggle = document.getElementById('adjustToggle');
+  const adjustPanel  = document.getElementById('adjustPanel');
+
+  let mode        = 'focus';    // 'focus' | 'break'
+  let state       = 'idle';     // 'idle' | 'running' | 'paused'
+  let totalMs     = 25 * 60 * 1000;
+  let remainMs    = totalMs;
+  let endStamp    = 0;
+  let rafId       = null;
+  let audioCtx    = null;
+  const originalTitle = document.title;
+
+  // ── Helpers ──
+  function fmt(ms) {
+    const s = Math.max(0, Math.ceil(ms / 1000));
+    const m = Math.floor(s / 60);
+    return String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  function render() {
+    display.textContent = fmt(remainMs);
+    const progress = 1 - remainMs / totalMs;
+    ringFill.style.strokeDashoffset = CIRCUMFERENCE * (1 - progress);
+    if (state === 'running') {
+      document.title = fmt(remainMs) + ' — Lock In';
+    }
+  }
+
+  function setButtons() {
+    if (state === 'idle') {
+      btnStart.textContent = 'Start';
+      btnStart.disabled = false;
+      btnPause.disabled = true;
+    } else if (state === 'running') {
+      btnStart.disabled = true;
+      btnPause.textContent = 'Pause';
+      btnPause.disabled = false;
+    } else if (state === 'paused') {
+      btnStart.textContent = 'Resume';
+      btnStart.disabled = false;
+      btnPause.disabled = true;
+    }
+  }
+
+  function setModeTabs() {
+    tabFocus.classList.toggle('active', mode === 'focus');
+    tabBreak.classList.toggle('active', mode === 'break');
+    tabFocus.setAttribute('aria-selected', mode === 'focus');
+    tabBreak.setAttribute('aria-selected', mode === 'break');
+  }
+
+  function getDuration(m) {
+    return m === 'focus'
+      ? Math.max(1, parseInt(focusLen.value) || 25) * 60 * 1000
+      : Math.max(1, parseInt(breakLen.value) || 5)  * 60 * 1000;
+  }
+
+  // ── Core ──
+  function tick() {
+    if (state !== 'running') return;
+    remainMs = endStamp - Date.now();
+    if (remainMs <= 0) {
+      remainMs = 0;
+      render();
+      finish();
+      return;
+    }
+    render();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    ensureAudioCtx();
+    if (state === 'idle') {
+      totalMs  = getDuration(mode);
+      remainMs = totalMs;
+    }
+    endStamp = Date.now() + remainMs;
+    state = 'running';
+    setButtons();
+    tick();
+    Quotes.resume();
+  }
+
+  function pause() {
+    state = 'paused';
+    remainMs = endStamp - Date.now();
+    cancelAnimationFrame(rafId);
+    setButtons();
+    document.title = originalTitle;
+    Quotes.pause();
+  }
+
+  function reset() {
+    cancelAnimationFrame(rafId);
+    state    = 'idle';
+    totalMs  = getDuration(mode);
+    remainMs = totalMs;
+    render();
+    setButtons();
+    document.title = originalTitle;
+    Quotes.pause();
+  }
+
+  function switchMode(m, autoReset = true) {
+    if (m === mode && !autoReset) return;
+    mode = m;
+    setModeTabs();
+    if (autoReset) reset();
+  }
+
+  function finish() {
+    cancelAnimationFrame(rafId);
+    state = 'idle';
+    setButtons();
+    document.title = originalTitle;
+    playChime();
+    Quotes.pause();
+    // Switch mode without auto-starting
+    const next = mode === 'focus' ? 'break' : 'focus';
+    switchMode(next, true);
+  }
+
+  // ── Audio ──
+  function ensureAudioCtx() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playChime() {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+    notes.forEach((freq, i) => {
+      const osc  = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.18, now + i * 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.35 + 1.8);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(now + i * 0.35);
+      osc.stop(now + i * 0.35 + 2);
+    });
+  }
+
+  // ── Events ──
+  btnStart.addEventListener('click', start);
+  btnPause.addEventListener('click', pause);
+  btnReset.addEventListener('click', reset);
+
+  tabFocus.addEventListener('click', () => switchMode('focus'));
+  tabBreak.addEventListener('click', () => switchMode('break'));
+
+  adjustToggle.addEventListener('click', () => {
+    const open = adjustPanel.classList.toggle('open');
+    adjustToggle.setAttribute('aria-expanded', open);
+  });
+
+  [focusLen, breakLen].forEach(inp => {
+    inp.addEventListener('change', () => {
+      if (state === 'idle') reset();
+    });
+  });
+
+  // Init
+  render();
+  setButtons();
+
+  return { getState: () => state };
+})();
+
+/* ═══════════════════════════════════════════════════
+   QUOTES
+   ═══════════════════════════════════════════════════ */
+const Quotes = (() => {
+  const pool = [
+    "\u201CThe greatest amount of time wasted is time not getting started.\u201D",
+    "\u201CYou are capable of achieving your dreams.\u201D",
+    "\u201CKeep going!\u201D",
+    "\u201CSmall steps, taken daily, become a whole education.\u201D",
+    "\u201COne page at a time.\u201D",
+  ];
+
+  const el = document.getElementById('quoteText');
+  let idx = 0;
+  let intervalId = null;
+
+  function show(i) {
+    el.classList.add('fading');
+    setTimeout(() => {
+      el.textContent = pool[i];
+      el.classList.remove('fading');
+    }, 500);
+  }
+
+  function advance() {
+    idx = (idx + 1) % pool.length;
+    show(idx);
+  }
+
+  function resume() {
+    if (intervalId) return;
+    show(idx);
+    intervalId = setInterval(advance, 30000);
+  }
+
+  function pause() {
+    clearInterval(intervalId);
+    intervalId = null;
+  }
+
+  // Show first quote immediately
+  el.textContent = pool[0];
+
+  return { resume, pause };
+})();
+
+/* ═══════════════════════════════════════════════════
+   TO-DO LIST
+   ═══════════════════════════════════════════════════ */
+const Todo = (() => {
+  const input   = document.getElementById('todoInput');
+  const btnAdd  = document.getElementById('btnAddTask');
+  const listEl  = document.getElementById('todoList');
+  const counter = document.getElementById('todoCounter');
+
+  let tasks = [];
+
+  // ── Storage ──
+  function save() {
+    try { localStorage.setItem('lockin-tasks', JSON.stringify(tasks)); } catch {}
+  }
+  function load() {
+    try {
+      const raw = localStorage.getItem('lockin-tasks');
+      if (raw) tasks = JSON.parse(raw);
+    } catch { tasks = []; }
+  }
+
+  // ── Render ──
+  function renderList() {
+    listEl.textContent = '';
+
+    if (tasks.length === 0) {
+      const empty = document.createElement('li');
+      empty.className = 'todo-empty';
+      empty.textContent = 'No tasks yet — add one to get started.';
+      listEl.appendChild(empty);
+      counter.textContent = '';
+      return;
+    }
+
+    tasks.forEach((t, i) => {
+      const li = document.createElement('li');
+      li.className = 'todo-item';
+
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.className = 'todo-checkbox';
+      cb.checked = t.done;
+      cb.setAttribute('aria-label', 'Mark "' + t.text + '" as ' + (t.done ? 'not done' : 'done'));
+      cb.addEventListener('change', () => toggle(i));
+
+      const span = document.createElement('span');
+      span.className = 'todo-text' + (t.done ? ' done' : '');
+      span.textContent = t.text;
+
+      const del = document.createElement('button');
+      del.className = 'todo-delete';
+      del.textContent = '\u00D7';
+      del.setAttribute('aria-label', 'Delete "' + t.text + '"');
+      del.addEventListener('click', () => remove(i));
+
+      li.appendChild(cb);
+      li.appendChild(span);
+      li.appendChild(del);
+      listEl.appendChild(li);
+    });
+
+    const done  = tasks.filter(t => t.done).length;
+    const total = tasks.length;
+    counter.textContent = done + ' of ' + total + ' done';
+  }
+
+  // ── Actions ──
+  function add() {
+    const text = input.value.trim();
+    if (!text) return;
+    tasks.push({ text, done: false });
+    input.value = '';
+    save();
+    renderList();
+    input.focus();
+  }
+
+  function toggle(i) {
+    tasks[i].done = !tasks[i].done;
+    save();
+    renderList();
+  }
+
+  function remove(i) {
+    tasks.splice(i, 1);
+    save();
+    renderList();
+  }
+
+  // ── Events ──
+  btnAdd.addEventListener('click', add);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') add();
+  });
+
+  // Init
+  load();
+  renderList();
+})();
+</script>
+
+</body>
+</html>

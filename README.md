@@ -1,12 +1,10 @@
 
 # Lock In — Pomodoro Timer
-
 A customizable Pomodoro timer designed to make productivity a little more fun!
 
 [**Try it Here!**](https://lock-in-clock.netlify.app/)
 
 ## Overview
-
 Born out of my own study struggles, Lock In is a productivity website inspired by the Pomodoro Technique. It allows users to switch between focus and break sessions, customize their timer durations, and keep track of tasks they want to complete.
 
 
@@ -18,14 +16,12 @@ Born out of my own study struggles, Lock In is a productivity website inspired b
 - **Task List:** Add tasks to organize what you want to accomplish.
 
 ## Technologies
-
 - HTML
 - CSS
 - JavaScript
 
 
 ## Future Improvements
-
 - Add session tracking
 - Include additional themes
 - Add sound notifications when a session ends
